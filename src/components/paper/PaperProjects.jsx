@@ -12,7 +12,7 @@ export function PaperProjects() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
             <h2 className="font-heading text-4xl md:text-6xl font-black tracking-tight mb-4">
-              SELF - PROJECTS <span className="text-primary">/</span>
+              SELF - PORTRAIT <span className="text-primary">/</span>
             </h2>
             <p className="font-mono text-xs text-muted-foreground tracking-[0.15em]">
               LIVING ASCII PROFILE — INTERACTIVE CANVAS (MOVE CURSOR OR CLICK)

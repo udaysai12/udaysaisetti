@@ -15,7 +15,7 @@ export function ProjectsSection() {
                 <b>Scene 04</b> — Living ASCII Profile
               </span>
               <h2 className="s-title" data-b="type" data-l="Heading">
-                Self-projects <span className="sl">/</span>
+                Self-portrait <span className="sl">/</span>
               </h2>
             </div>
 
