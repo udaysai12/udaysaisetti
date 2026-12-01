@@ -1,0 +1,133 @@
+@use 'variables' as *;
+
+html.portfolio-theme {
+    /* ===== HUD ===== */
+    .hud {
+        position: fixed;
+        top: 12px;
+        left: 12px;
+        right: 12px;
+        z-index: 96;
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        padding: 12px 14px 12px 20px;
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        color: var(--fg);
+        @include glass(.05, 18px);
+
+        .logo {
+            font-weight: 700;
+            letter-spacing: .2em;
+            white-space: nowrap;
+        }
+
+        .status {
+            flex: 1;
+            min-width: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--mute);
+
+            i {
+                width: 7px;
+                height: 7px;
+                border-radius: 50%;
+                background: var(--acc);
+                flex: none;
+            }
+        }
+
+        nav {
+            display: flex;
+            gap: 22px;
+
+            a {
+                color: var(--mute);
+                transition: color .25s;
+
+                &:hover {
+                    color: var(--fg);
+                }
+            }
+        }
+
+        .pct {
+            min-width: 4.6em;
+            text-align: right;
+        }
+
+        .paper {
+            border: 1px solid rgba(255, 255, 255, .35);
+            padding: 7px 12px;
+            white-space: nowrap;
+            transition: border-color .25s, color .25s;
+
+            &:hover {
+                border-color: var(--acc);
+                color: var(--acc);
+            }
+        }
+    }
+
+    .progress {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 2px;
+        width: 100%;
+        background: var(--acc);
+        transform-origin: left;
+        transform: scaleX(0);
+        z-index: 97;
+    }
+
+    /* ===== loader ===== */
+    #loader {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        pointer-events: none;
+
+        .lh {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 50.5%;
+            background: var(--fg);
+            will-change: transform;
+        }
+
+        .l {
+            left: 0;
+        }
+
+        .r {
+            right: 0;
+        }
+
+        .ld-n {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: calc(50% + 64px);
+            text-align: center;
+            color: #3a3936;
+        }
+    }
+
+    &:not(.js) #loader {
+        display: none;
+    }
+
+    &.loading #agents {
+        z-index: 101;
+    }
+}

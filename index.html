@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Uday Sai Setti — Full Stack Developer, Mobile Developer & AI/ML Engineer. Next.js, NestJS, MERN Stack, Flutter, React Native, DevOps & Machine Learning."
+    />
+    <meta name="theme-color" content="#050505" />
+    <meta content="yes" name="mobile-web-app-capable" />
+    <meta content="black" name="apple-mobile-web-app-status-bar-style" />
+    <meta content="Uday Sai Setti Portfolio" name="apple-mobile-web-app-title" />
+    <link rel="icon" type="image/jpeg" href="/img/me1.png" />
+    <link rel="apple-touch-icon" href="/img/me1.png" />
+    <title>Uday Sai Setti - Full Stack &amp; Mobile Developer | AI &amp; ML</title>
+
+    <script>
+      (function () {
+        var cl = document.documentElement.classList;
+        var p = window.location.pathname;
+        if (p.indexOf('/about-me') === 0 || p.indexOf('/about') === 0 || p.indexOf('/paper') === 0) {
+          cl.add('paper-theme');
+        } else if (p.indexOf('/ascii-portrait') === 0) {
+          cl.add('ascii-theme');
+        } else {
+          cl.add('portfolio-theme', 'js', 'locked');
+        }
+      })();
+    </script>
+    <style>
+      html.portfolio-theme { background: #050505; }
+      html.portfolio-theme.locked { overflow: hidden; }
+      html.portfolio-theme body { margin: 0; background: #050505; color: #f1efe9; }
+      html.portfolio-theme.js [data-b] { visibility: hidden; }
+      html.portfolio-theme.js .hero-photo .ph,
+      html.portfolio-theme.js .hero-tag { opacity: 0; }
+      html.portfolio-theme #loader { position: fixed; inset: 0; z-index: 100; pointer-events: none; }
+      html.portfolio-theme #loader .lh { position: absolute; top: 0; bottom: 0; width: 50.5%; background: #f1efe9; }
+      html.portfolio-theme #loader .l { left: 0; }
+      html.portfolio-theme #loader .r { right: 0; }
+      html.paper-theme { background: #f7f5f0; }
+      html.paper-theme body { margin: 0; background: #f7f5f0; color: #141414; }
+      html.paper-theme .loading { position: fixed; inset: 0; z-index: 99; background: #f7f5f0; }
+      html.ascii-theme, html.ascii-theme body { margin: 0; background: #fcfcfa; color: #141414; overflow: hidden; }
+    </style>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;700&family=Montserrat:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preload" as="image" href="/img/me1.png" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

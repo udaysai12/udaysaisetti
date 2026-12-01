@@ -1,0 +1,5 @@
+/about            /about-me     301
+/paper            /about-me     301
+/about-me/*       /index.html   200
+/ascii-portrait   /index.html   200
+/*                /index.html   200

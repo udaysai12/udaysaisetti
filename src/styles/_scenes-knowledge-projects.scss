@@ -1,0 +1,242 @@
+html.portfolio-theme {
+    /* ===== SCENE 03 - KNOWLEDGE (pinned) ===== */
+    #knowledge {
+        height: 100vh;
+        height: 100svh;
+        overflow: hidden;
+    }
+
+    .kn-stage {
+        position: absolute;
+        inset: 0;
+    }
+
+    #knSlides {
+        position: absolute;
+        inset: 0;
+        perspective: 1200px;
+    }
+
+    .kn-head {
+        position: absolute;
+        top: calc(70px + 2vh);
+        left: 0;
+        right: 0;
+        z-index: 3;
+
+        .s-title {
+            font-size: clamp(34px, 4.2vw, 64px);
+        }
+    }
+
+    .kn-slide {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 120px var(--gut) 80px;
+        transform-style: preserve-3d;
+        opacity: 0;
+
+        .mono {
+            color: var(--acc);
+            margin-bottom: 18px;
+        }
+
+        h3 {
+            font-family: var(--display);
+            font-weight: 400;
+            font-size: clamp(44px, min(8.5vw, 13vh), 140px);
+            line-height: .92;
+            text-transform: uppercase;
+            max-width: 12ch;
+        }
+
+        p {
+            max-width: 620px;
+            color: #bdbbb5;
+            font-size: clamp(16px, 1.5vw, 21px);
+            margin-top: 26px;
+            min-height: 4.8em;
+        }
+    }
+
+    .kn-num {
+        position: absolute;
+        left: 50%;
+        top: 52%;
+        transform: translate(-50%, -50%);
+        font-family: var(--display);
+        font-size: min(52vw, 70vh);
+        line-height: 1;
+        color: transparent;
+        -webkit-text-stroke: 1px rgba(37, 99, 235, .28);
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    .kn-count {
+        position: absolute;
+        left: var(--gut);
+        bottom: calc(24px + 3vh);
+        z-index: 3;
+        font-family: var(--display);
+        font-size: clamp(40px, 5vw, 72px);
+        line-height: 1;
+
+        small {
+            font-size: .4em;
+            color: var(--dim);
+        }
+    }
+
+    .kn-bar {
+        position: absolute;
+        right: var(--gut);
+        top: 50%;
+        height: 40vh;
+        width: 2px;
+        transform: translateY(-50%);
+        background: var(--line);
+        z-index: 3;
+
+        i {
+            position: absolute;
+            inset: 0;
+            background: var(--acc);
+            transform: scaleY(0);
+            transform-origin: top;
+            box-shadow: 0 0 12px var(--acc);
+        }
+    }
+
+    /* ===== SCENE 04 - PROJECTS (ASCII PROFILE SHOWCASE) ===== */
+    #projects {
+        overflow: hidden;
+    }
+
+    .pj-stage {
+        min-height: 100vh;
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 96px 0 48px;
+
+        .s-title {
+            font-size: clamp(40px, min(6vw, 11vh), 96px);
+        }
+
+        .s-head {
+            margin-bottom: 0;
+        }
+    }
+
+    .pj-header-row {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+
+    .pj-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .pj-action-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 9px 14px;
+        font-family: var(--mono);
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--ink);
+        background: rgba(37, 99, 235, 0.14);
+        border: 1px solid rgba(37, 99, 235, 0.45);
+        cursor: pointer;
+        text-decoration: none;
+        transition: background 0.25s, border-color 0.25s;
+
+        &:hover {
+            background: rgba(37, 99, 235, 0.3);
+            border-color: var(--acc);
+        }
+    }
+
+    .pj-ascii-showcase {
+        position: relative;
+        width: 100%;
+        height: clamp(440px, 68vh, 780px);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        overflow: hidden;
+        background: #fcfcfa;
+    }
+
+    /* ===== SCENE 05 - PHILOSOPHY (pinned) ===== */
+    #philosophy {
+        height: 100vh;
+        height: 100svh;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+
+        .ghost {
+            top: 50%;
+            transform: translateY(-50%);
+        }
+    }
+
+    .quote {
+        font-family: var(--display);
+        font-weight: 400;
+        text-transform: uppercase;
+        font-size: min(8vw, 12vh);
+        line-height: .98;
+
+        .qw {
+            opacity: .1;
+            display: inline-block;
+        }
+
+        .q2 {
+            color: var(--acc);
+        }
+    }
+
+    .phil-p {
+        max-width: 600px;
+        color: var(--mute);
+        font-size: clamp(16px, 1.4vw, 20px);
+        margin-top: 30px;
+    }
+
+    .now {
+        margin-top: 30px;
+
+        .mono {
+            color: var(--mute);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            &::before {
+                content: '';
+                width: 8px;
+                height: 8px;
+                border-radius: 50%;
+                background: var(--acc);
+                animation: blink 1.2s infinite;
+            }
+        }
+    }
+}

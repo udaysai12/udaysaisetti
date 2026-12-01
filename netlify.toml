@@ -1,0 +1,28 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[[redirects]]
+  from = "/about"
+  to = "/about-me"
+  status = 301
+
+[[redirects]]
+  from = "/paper"
+  to = "/about-me"
+  status = 301
+
+[[redirects]]
+  from = "/about-me/*"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/ascii-portrait"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

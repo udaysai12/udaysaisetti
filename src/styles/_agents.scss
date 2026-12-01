@@ -1,0 +1,284 @@
+@use 'variables' as *;
+
+html.portfolio-theme {
+    #agents {
+        position: fixed;
+        inset: 0;
+        z-index: 85;
+        pointer-events: none;
+        overflow: hidden;
+    }
+
+    .cur {
+        position: absolute;
+        top: 0;
+        left: 0;
+        will-change: transform;
+        filter: drop-shadow(0 4px 12px rgba(0, 0, 0, .7));
+        transition: opacity .4s ease;
+
+        svg {
+            display: block;
+        }
+
+        span {
+            position: absolute;
+            left: 18px;
+            top: 20px;
+            white-space: nowrap;
+            font-family: var(--mono);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .08em;
+            background: var(--c);
+            color: #000;
+            padding: 3px 7px;
+            transition: opacity .4s ease;
+        }
+
+        &.idle {
+            opacity: .45;
+
+            span {
+                opacity: 0;
+            }
+        }
+    }
+
+    .cur[data-role="layout"] span,
+    .mq[data-role="layout"] b {
+        color: var(--fg);
+    }
+
+    .mq {
+        position: absolute;
+        top: 0;
+        left: 0;
+        border: 1px dashed var(--c);
+        background: color-mix(in srgb, var(--c) 7%, transparent);
+        opacity: 0;
+
+        i {
+            position: absolute;
+            width: 7px;
+            height: 7px;
+            background: var(--bg);
+            border: 1px solid var(--c);
+
+            &:nth-of-type(1) {
+                left: -4px;
+                top: -4px;
+            }
+
+            &:nth-of-type(2) {
+                right: -4px;
+                top: -4px;
+            }
+
+            &:nth-of-type(3) {
+                left: -4px;
+                bottom: -4px;
+            }
+
+            &:nth-of-type(4) {
+                right: -4px;
+                bottom: -4px;
+            }
+        }
+
+        b {
+            position: absolute;
+            left: 50%;
+            bottom: -24px;
+            transform: translateX(-50%);
+            font-family: var(--mono);
+            font-size: 10px;
+            font-weight: 500;
+            background: var(--c);
+            color: #000;
+            padding: 2px 6px;
+            white-space: nowrap;
+        }
+    }
+
+    .gd {
+        position: absolute;
+        top: 0;
+        left: 0;
+        opacity: 0;
+
+        &.h {
+            width: 100%;
+            border-top: 1px solid var(--c);
+        }
+
+        &.v {
+            height: 100%;
+            border-left: 1px solid var(--c);
+        }
+    }
+
+    .caret {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 2px;
+        height: 20px;
+        background: var(--c);
+        box-shadow: 0 0 10px var(--c);
+        opacity: 0;
+
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: inherit;
+            animation: blink .9s steps(1) infinite;
+        }
+    }
+
+    .spark {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 5px;
+        height: 5px;
+        background: var(--c);
+    }
+
+    /* ===== build primitives ===== */
+    &.js [data-b] {
+        visibility: hidden;
+    }
+
+    .w {
+        display: inline-block;
+        white-space: nowrap;
+    }
+
+    .c {
+        display: inline-block;
+    }
+
+    &.js [data-b="type"] .c {
+        opacity: 0;
+    }
+
+    &.js [data-b="words"] .w {
+        opacity: 0;
+        transform: translateY(.3em);
+        transition: opacity .35s ease, transform .35s ease;
+    }
+
+    &.js [data-b] .on {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    [data-b="frame"] {
+        position: relative;
+        border: 1px solid transparent;
+        transition: background .7s, border-color .7s, box-shadow .7s;
+    }
+
+    [data-b="frame"].built,
+    &:not(.js) [data-b="frame"] {
+        @include glass;
+    }
+
+    [data-b="frame"].built > .bd i:not(.fl) {
+        opacity: 0;
+        transition: opacity .6s ease .5s;
+    }
+
+    .bd {
+        position: absolute;
+        inset: -1px;
+        pointer-events: none;
+        overflow: hidden;
+
+        i {
+            position: absolute;
+            background: var(--acc);
+        }
+
+        .t,
+        .b {
+            left: 0;
+            right: 0;
+            height: 1px;
+            transform-origin: left;
+        }
+
+        .t {
+            top: 0;
+        }
+
+        .b {
+            bottom: 0;
+            transform-origin: right;
+        }
+
+        .l,
+        .r {
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            transform-origin: top;
+        }
+
+        .l {
+            left: 0;
+            transform-origin: bottom;
+        }
+
+        .r {
+            right: 0;
+        }
+
+        .fl {
+            inset: 0;
+            background: var(--acc);
+            opacity: 0;
+        }
+    }
+
+    .media {
+        position: relative;
+        overflow: hidden;
+        background: #111;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    .scan {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 3px;
+        background: var(--acc);
+        box-shadow: 0 0 24px 6px var(--acc);
+        opacity: 0;
+        z-index: 2;
+
+        &.h {
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: auto;
+            width: auto;
+            height: 3px;
+        }
+    }
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
