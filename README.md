@@ -15,7 +15,7 @@ Interactive dual-theme developer portfolio built with **React 18**, **Vite 6**, 
 ### About Me (`/about-me` — Paper Theme, Education, Projects & Audio Player)
 ![About Me Paper Preview](./preview/about-me.png)
 
-### Living ASCII Portrait (`/ascii-portrait` — 176×136 Interactive Canvas)
+### Living ASCII Portrait (`/ascii-portrait` —  Interactive Canvas)
 ![Living ASCII Portrait Preview](./preview/ascii-portrait.png)
 
 ---
